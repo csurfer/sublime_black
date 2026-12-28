@@ -34,7 +34,7 @@ def execute(window, encoding, command, file_name):
     cmd = []
     # To ensure we don't have any issues with respect to click's
     # http://click.pocoo.org/5/python3/#python-3-surrogate-handling
-    if encoding:
+    if encoding and sublime.platform() != "windows":
         cmd.append(encoding)
 
     cmd.append(command)
